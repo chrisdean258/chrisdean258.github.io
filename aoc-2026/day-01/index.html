@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+    <html>
+    <head>
+      <link rel="stylesheet" href="https://jsdelivr.net">
+      <style>pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.codehilite .hll { background-color: #49483e }
+.codehilite { background: #272822; color: #F8F8F2 }
+.codehilite .c { color: #959077 } /* Comment */
+.codehilite .err { color: #ED007E; background-color: #1E0010 } /* Error */
+.codehilite .esc { color: #F8F8F2 } /* Escape */
+.codehilite .g { color: #F8F8F2 } /* Generic */
+.codehilite .k { color: #66D9EF } /* Keyword */
+.codehilite .l { color: #AE81FF } /* Literal */
+.codehilite .n { color: #F8F8F2 } /* Name */
+.codehilite .o { color: #FF4689 } /* Operator */
+.codehilite .x { color: #F8F8F2 } /* Other */
+.codehilite .p { color: #F8F8F2 } /* Punctuation */
+.codehilite .ch { color: #959077 } /* Comment.Hashbang */
+.codehilite .cm { color: #959077 } /* Comment.Multiline */
+.codehilite .cp { color: #959077 } /* Comment.Preproc */
+.codehilite .cpf { color: #959077 } /* Comment.PreprocFile */
+.codehilite .c1 { color: #959077 } /* Comment.Single */
+.codehilite .cs { color: #959077 } /* Comment.Special */
+.codehilite .gd { color: #FF4689 } /* Generic.Deleted */
+.codehilite .ge { color: #F8F8F2; font-style: italic } /* Generic.Emph */
+.codehilite .ges { color: #F8F8F2; font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.codehilite .gr { color: #FF4689 } /* Generic.Error */
+.codehilite .gh { color: #F8F8F2 } /* Generic.Heading */
+.codehilite .gi { color: #A6E22E } /* Generic.Inserted */
+.codehilite .go { color: #66D9EF } /* Generic.Output */
+.codehilite .gp { color: #FF4689; font-weight: bold } /* Generic.Prompt */
+.codehilite .gs { color: #F8F8F2; font-weight: bold } /* Generic.Strong */
+.codehilite .gu { color: #959077 } /* Generic.Subheading */
+.codehilite .gt { color: #66D9EF } /* Generic.Traceback */
+.codehilite .kc { color: #66D9EF } /* Keyword.Constant */
+.codehilite .kd { color: #66D9EF } /* Keyword.Declaration */
+.codehilite .kn { color: #FF4689 } /* Keyword.Namespace */
+.codehilite .kp { color: #66D9EF } /* Keyword.Pseudo */
+.codehilite .kr { color: #66D9EF } /* Keyword.Reserved */
+.codehilite .kt { color: #66D9EF } /* Keyword.Type */
+.codehilite .ld { color: #E6DB74 } /* Literal.Date */
+.codehilite .m { color: #AE81FF } /* Literal.Number */
+.codehilite .s { color: #E6DB74 } /* Literal.String */
+.codehilite .na { color: #A6E22E } /* Name.Attribute */
+.codehilite .nb { color: #A6E22E } /* Name.Builtin */
+.codehilite .nc { color: #A6E22E } /* Name.Class */
+.codehilite .no { color: #66D9EF } /* Name.Constant */
+.codehilite .nd { color: #A6E22E } /* Name.Decorator */
+.codehilite .ni { color: #F8F8F2 } /* Name.Entity */
+.codehilite .ne { color: #A6E22E } /* Name.Exception */
+.codehilite .nf { color: #A6E22E } /* Name.Function */
+.codehilite .nl { color: #F8F8F2 } /* Name.Label */
+.codehilite .nn { color: #F8F8F2 } /* Name.Namespace */
+.codehilite .nx { color: #A6E22E } /* Name.Other */
+.codehilite .py { color: #F8F8F2 } /* Name.Property */
+.codehilite .nt { color: #FF4689 } /* Name.Tag */
+.codehilite .nv { color: #F8F8F2 } /* Name.Variable */
+.codehilite .ow { color: #FF4689 } /* Operator.Word */
+.codehilite .pm { color: #F8F8F2 } /* Punctuation.Marker */
+.codehilite .w { color: #F8F8F2 } /* Text.Whitespace */
+.codehilite .mb { color: #AE81FF } /* Literal.Number.Bin */
+.codehilite .mf { color: #AE81FF } /* Literal.Number.Float */
+.codehilite .mh { color: #AE81FF } /* Literal.Number.Hex */
+.codehilite .mi { color: #AE81FF } /* Literal.Number.Integer */
+.codehilite .mo { color: #AE81FF } /* Literal.Number.Oct */
+.codehilite .sa { color: #E6DB74 } /* Literal.String.Affix */
+.codehilite .sb { color: #E6DB74 } /* Literal.String.Backtick */
+.codehilite .sc { color: #E6DB74 } /* Literal.String.Char */
+.codehilite .dl { color: #E6DB74 } /* Literal.String.Delimiter */
+.codehilite .sd { color: #E6DB74 } /* Literal.String.Doc */
+.codehilite .s2 { color: #E6DB74 } /* Literal.String.Double */
+.codehilite .se { color: #AE81FF } /* Literal.String.Escape */
+.codehilite .sh { color: #E6DB74 } /* Literal.String.Heredoc */
+.codehilite .si { color: #E6DB74 } /* Literal.String.Interpol */
+.codehilite .sx { color: #E6DB74 } /* Literal.String.Other */
+.codehilite .sr { color: #E6DB74 } /* Literal.String.Regex */
+.codehilite .s1 { color: #E6DB74 } /* Literal.String.Single */
+.codehilite .ss { color: #E6DB74 } /* Literal.String.Symbol */
+.codehilite .bp { color: #A6E22E } /* Name.Builtin.Pseudo */
+.codehilite .fm { color: #A6E22E } /* Name.Function.Magic */
+.codehilite .vc { color: #F8F8F2 } /* Name.Variable.Class */
+.codehilite .vg { color: #F8F8F2 } /* Name.Variable.Global */
+.codehilite .vi { color: #F8F8F2 } /* Name.Variable.Instance */
+.codehilite .vm { color: #F8F8F2 } /* Name.Variable.Magic */
+.codehilite .il { color: #AE81FF } /* Literal.Number.Integer.Long */</style>
+    </head>
+    <body><h1>Day 01</h1>
+<h2>Part 1</h2>
+<p>Part 1 starts out strong with asking us to find the three most common numbers
+from a list and multiply them together. For this problem we will tackle it in 3
+stages</p>
+<h3>Stage 1: Input</h3>
+<p>For simple problems like this one the way I recommend to provide input into out
+solver program is to copy the example and input from the Advent of Code site
+into local files. I call mine <code>example</code> and <code>input</code>, respectively. </p>
+<p>The <code>example</code> file for this problem looks as follows:</p>
+<div class="codehilite"><pre><span></span><code><span class="mf">57</span>
+<span class="mf">57</span>
+<span class="mf">55</span>
+<span class="mf">57</span>
+<span class="mf">76</span>
+<span class="mf">78</span>
+<span class="mf">57</span>
+<span class="mf">45</span>
+<span class="mf">43</span>
+<span class="mf">78</span>
+<span class="mf">43</span>
+<span class="mf">76</span>
+<span class="mf">43</span>
+<span class="mf">78</span>
+<span class="mf">57</span>
+<span class="mf">45</span>
+<span class="mf">57</span>
+<span class="mf">76</span>
+<span class="mf">43</span>
+<span class="mf">43</span>
+<span class="mf">76</span>
+</code></pre></div>
+
+<p>Once you have local files I recommend using the <code>fileinput</code> module to get the
+input into the program. <code>fileinput</code> is a built in python module that takes
+input from either <code>stdin</code> or a file specifies the first aregument to the
+program. In this case it allows you to run the program in one of the following
+ways</p>
+<div class="codehilite"><pre><span></span><code>$<span class="w"> </span>./part-1.py<span class="w"> </span>example
+<span class="c1"># or</span>
+$<span class="w"> </span>./part-1.py<span class="w"> </span>&lt;<span class="w"> </span>example
+</code></pre></div>
+
+<p>If you call the <code>fileinput.input()</code> method you can iterate over the
+lines of the file using a for loop or list comprehension. Not that
+the lines you recieve back from this iterator will include the
+newline character at the end.</p>
+<h3>Stage 2: Parsing</h3>
+<p>Now that we have each one of the lines as a string with a newline, we need to
+clean it up and convert it to an integer. Use python's <code>string.strip()</code> method
+to remove any whitespace (including newlines) from the ends of the string and
+then pass it to <code>int()</code> to convert it to an integer. </p>
+<div class="codehilite"><pre><span></span><code><span class="nb">int</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span>
+</code></pre></div>
+
+<h3>Stage 3: Counting</h3>
+<p>This part would be hard but we're going to use python's built in
+<code>collections.Counter</code> class to do the counting for us. We simple pass all the
+integers we have produced to the Counter and it has a nice function
+<code>counter.most_common()</code> that will give us the most common items from the
+collection, and their counts of how often they appear. In this case we can even
+call <code>counter.most_common(3)</code> to get the 3 most common items.</p>
+<div class="codehilite"><pre><span></span><code><span class="n">counter</span> <span class="o">=</span> <span class="n">Counter</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span> <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">fileinput</span><span class="o">.</span><span class="n">input</span><span class="p">())</span>
+<span class="n">most_common</span> <span class="o">=</span> <span class="n">counter</span><span class="o">.</span><span class="n">most_common</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">most_common</span><span class="p">)</span>
+</code></pre></div>
+
+<p>output:</p>
+<div class="codehilite"><pre><span></span><code>[(57, 6), (43, 5), (76, 4)]
+</code></pre></div>
+
+<h4>Generator expressions</h4>
+<p>In this line we use a generator expression to pass all the data to the Counter.</p>
+<div class="codehilite"><pre><span></span><code><span class="n">counter</span> <span class="o">=</span> <span class="n">Counter</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span> <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">fileinput</span><span class="o">.</span><span class="n">input</span><span class="p">())</span>
+</code></pre></div>
+
+<p>This is just a pretty compact way to express the loop over all the lines. For
+every line in the input, convert it to an integer and then pass all those to
+the Counter.</p>
+<h3>Finishing up:</h3>
+<p>Now we just have to pull all the data we want out of <code>most_common</code>, which in
+this case is the first element of each, and then multiply it all together using
+<code>math.prod</code> to multiply together all the elements of the list</p>
+<div class="codehilite"><pre><span></span><code><span class="ch">#!/usr/bin/env python3</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">fileinput</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">Counter</span>
+
+<span class="n">counts</span> <span class="o">=</span> <span class="n">Counter</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span> <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">fileinput</span><span class="o">.</span><span class="n">input</span><span class="p">())</span>
+<span class="n">most_common</span> <span class="o">=</span> <span class="n">counts</span><span class="o">.</span><span class="n">most_common</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+<span class="n">most_common_nums</span> <span class="o">=</span> <span class="p">[</span><span class="n">num</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">num</span> <span class="ow">in</span> <span class="n">most_common</span><span class="p">]</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">prod</span><span class="p">(</span><span class="n">most_common_nums</span><span class="p">))</span>
+</code></pre></div>
+
+<h2>Part 2</h2>
+<p>This part wants us to print out the product of the three least common elements
+of the list. This is largely the same as part 1, but Counter does not have a
+<code>.least_common()</code> method. Since <code>.most_common()</code> with no number will give us a
+list of all the counts of all the elements we can take the last 3 elements of
+the list.</p>
+<div class="codehilite"><pre><span></span><code><span class="n">most_common</span> <span class="o">=</span> <span class="n">counts</span><span class="o">.</span><span class="n">most_common</span><span class="p">()[</span><span class="o">-</span><span class="mi">3</span><span class="p">:]</span>
+</code></pre></div>
+
+<h4>List slicing and negative indexing</h4>
+<p>Python support list slicing, which is a way of make a sub lsit out of a list.
+<code>l[a:b]</code> will make a list from index a to (but not including) index b. It may
+seem weird that it doesn't include index <code>b</code> but it means that <code>l[a:b] + l[b:c]
+== l[a:c]</code> which means you don't have any pesky <code>+1</code> or <code>-1</code>. Its often the
+behavior that makes most sense.</p>
+<p>If there is nothing on the left of the colon that means "from the list's
+beginning" and if there is nothing on the right that means "to the list's end"</p>
+<p>Negative indices mean count back from the end of the list (e.g. the last
+element is index -1). They can also be used in slicing.</p>
+<p>So in this case <code>counts.most_common()[-3:]</code> will take from the <code>-3</code>rd element
+(i.e. 3rd element from the end of the list) to the end of list which is the
+last 3 elements of the list that we're loosing for</p>
+<h3>Finishing up:</h3>
+<div class="codehilite"><pre><span></span><code><span class="ch">#!/usr/bin/env python3</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">fileinput</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">Counter</span>
+
+<span class="n">counts</span> <span class="o">=</span> <span class="n">Counter</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span> <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">fileinput</span><span class="o">.</span><span class="n">input</span><span class="p">())</span>
+<span class="n">most_common</span> <span class="o">=</span> <span class="n">counts</span><span class="o">.</span><span class="n">most_common</span><span class="p">()[</span><span class="o">-</span><span class="mi">3</span><span class="p">:]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">most_common</span><span class="p">)</span>
+
+<span class="n">most_common_nums</span> <span class="o">=</span> <span class="p">[</span><span class="n">num</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">num</span> <span class="ow">in</span> <span class="n">most_common</span><span class="p">]</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">prod</span><span class="p">(</span><span class="n">most_common_nums</span><span class="p">))</span>
+</code></pre></div></body>
+    </html>
