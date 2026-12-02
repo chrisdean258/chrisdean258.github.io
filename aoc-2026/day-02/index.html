@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+    <html>
+    <head>
+      <link rel="stylesheet" href="https://jsdelivr.net">
+      <style>pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.codehilite .hll { background-color: #49483e }
+.codehilite { background: #272822; color: #F8F8F2 }
+.codehilite .c { color: #959077 } /* Comment */
+.codehilite .err { color: #ED007E; background-color: #1E0010 } /* Error */
+.codehilite .esc { color: #F8F8F2 } /* Escape */
+.codehilite .g { color: #F8F8F2 } /* Generic */
+.codehilite .k { color: #66D9EF } /* Keyword */
+.codehilite .l { color: #AE81FF } /* Literal */
+.codehilite .n { color: #F8F8F2 } /* Name */
+.codehilite .o { color: #FF4689 } /* Operator */
+.codehilite .x { color: #F8F8F2 } /* Other */
+.codehilite .p { color: #F8F8F2 } /* Punctuation */
+.codehilite .ch { color: #959077 } /* Comment.Hashbang */
+.codehilite .cm { color: #959077 } /* Comment.Multiline */
+.codehilite .cp { color: #959077 } /* Comment.Preproc */
+.codehilite .cpf { color: #959077 } /* Comment.PreprocFile */
+.codehilite .c1 { color: #959077 } /* Comment.Single */
+.codehilite .cs { color: #959077 } /* Comment.Special */
+.codehilite .gd { color: #FF4689 } /* Generic.Deleted */
+.codehilite .ge { color: #F8F8F2; font-style: italic } /* Generic.Emph */
+.codehilite .ges { color: #F8F8F2; font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.codehilite .gr { color: #FF4689 } /* Generic.Error */
+.codehilite .gh { color: #F8F8F2 } /* Generic.Heading */
+.codehilite .gi { color: #A6E22E } /* Generic.Inserted */
+.codehilite .go { color: #66D9EF } /* Generic.Output */
+.codehilite .gp { color: #FF4689; font-weight: bold } /* Generic.Prompt */
+.codehilite .gs { color: #F8F8F2; font-weight: bold } /* Generic.Strong */
+.codehilite .gu { color: #959077 } /* Generic.Subheading */
+.codehilite .gt { color: #66D9EF } /* Generic.Traceback */
+.codehilite .kc { color: #66D9EF } /* Keyword.Constant */
+.codehilite .kd { color: #66D9EF } /* Keyword.Declaration */
+.codehilite .kn { color: #FF4689 } /* Keyword.Namespace */
+.codehilite .kp { color: #66D9EF } /* Keyword.Pseudo */
+.codehilite .kr { color: #66D9EF } /* Keyword.Reserved */
+.codehilite .kt { color: #66D9EF } /* Keyword.Type */
+.codehilite .ld { color: #E6DB74 } /* Literal.Date */
+.codehilite .m { color: #AE81FF } /* Literal.Number */
+.codehilite .s { color: #E6DB74 } /* Literal.String */
+.codehilite .na { color: #A6E22E } /* Name.Attribute */
+.codehilite .nb { color: #A6E22E } /* Name.Builtin */
+.codehilite .nc { color: #A6E22E } /* Name.Class */
+.codehilite .no { color: #66D9EF } /* Name.Constant */
+.codehilite .nd { color: #A6E22E } /* Name.Decorator */
+.codehilite .ni { color: #F8F8F2 } /* Name.Entity */
+.codehilite .ne { color: #A6E22E } /* Name.Exception */
+.codehilite .nf { color: #A6E22E } /* Name.Function */
+.codehilite .nl { color: #F8F8F2 } /* Name.Label */
+.codehilite .nn { color: #F8F8F2 } /* Name.Namespace */
+.codehilite .nx { color: #A6E22E } /* Name.Other */
+.codehilite .py { color: #F8F8F2 } /* Name.Property */
+.codehilite .nt { color: #FF4689 } /* Name.Tag */
+.codehilite .nv { color: #F8F8F2 } /* Name.Variable */
+.codehilite .ow { color: #FF4689 } /* Operator.Word */
+.codehilite .pm { color: #F8F8F2 } /* Punctuation.Marker */
+.codehilite .w { color: #F8F8F2 } /* Text.Whitespace */
+.codehilite .mb { color: #AE81FF } /* Literal.Number.Bin */
+.codehilite .mf { color: #AE81FF } /* Literal.Number.Float */
+.codehilite .mh { color: #AE81FF } /* Literal.Number.Hex */
+.codehilite .mi { color: #AE81FF } /* Literal.Number.Integer */
+.codehilite .mo { color: #AE81FF } /* Literal.Number.Oct */
+.codehilite .sa { color: #E6DB74 } /* Literal.String.Affix */
+.codehilite .sb { color: #E6DB74 } /* Literal.String.Backtick */
+.codehilite .sc { color: #E6DB74 } /* Literal.String.Char */
+.codehilite .dl { color: #E6DB74 } /* Literal.String.Delimiter */
+.codehilite .sd { color: #E6DB74 } /* Literal.String.Doc */
+.codehilite .s2 { color: #E6DB74 } /* Literal.String.Double */
+.codehilite .se { color: #AE81FF } /* Literal.String.Escape */
+.codehilite .sh { color: #E6DB74 } /* Literal.String.Heredoc */
+.codehilite .si { color: #E6DB74 } /* Literal.String.Interpol */
+.codehilite .sx { color: #E6DB74 } /* Literal.String.Other */
+.codehilite .sr { color: #E6DB74 } /* Literal.String.Regex */
+.codehilite .s1 { color: #E6DB74 } /* Literal.String.Single */
+.codehilite .ss { color: #E6DB74 } /* Literal.String.Symbol */
+.codehilite .bp { color: #A6E22E } /* Name.Builtin.Pseudo */
+.codehilite .fm { color: #A6E22E } /* Name.Function.Magic */
+.codehilite .vc { color: #F8F8F2 } /* Name.Variable.Class */
+.codehilite .vg { color: #F8F8F2 } /* Name.Variable.Global */
+.codehilite .vi { color: #F8F8F2 } /* Name.Variable.Instance */
+.codehilite .vm { color: #F8F8F2 } /* Name.Variable.Magic */
+.codehilite .il { color: #AE81FF } /* Literal.Number.Integer.Long */</style>
+    </head>
+    <body><h1>Day 02</h1>
+<h2>Part 1</h2>
+<p>In part 1 of today's problem we are given a sequence of the characters "roygbv"
+and must find how far we move along the string "roygbv" repeated indefinitely
+if whenever we encounter a character in our input we move to the next spot of
+that chartacter in the repeated string. We start on "r"</p>
+<p>First, we are going to convert the characters to integers, by their index in
+"roygbv". This means we can use math to figure out how far each step is.</p>
+<p>r =&gt; 0
+o =&gt; 1
+y =&gt; 2
+g =&gt; 3
+b =&gt; 4
+v =&gt; 5</p>
+<p>In this case notice that going from "y" to "b" is going from 2 to 4 so we can
+say <code>"b" - "v" = 4 - 2 = 2</code>. However going from "b" to "y" gives us <code>"b" - y" =
+2 - 4 = -2</code>, which is wrong because we never move backward. We can solve this
+by knowing that the next "y" is 6 ahead of the and going ahead and adding 6.
+This can combined into one expression using the <code>%</code> operator with 6 which in
+the range of -5 to 5 will add 6 to the negative numbers and leave the positive
+numbers alone. <code>("b" - y") % 6 = (2 - 4) % 6 = 4</code></p>
+<p>This leaves just one problem to solve: if we go from one character to the same
+char, we get a 0 instead of a 6. This can be solved by subtracting 1 inside the
+modulo and adding one outside the modulo. For example</p>
+<div class="codehilite"><pre><span></span><code>("v" - "v")     % 6     = (5 - 5)     % 6 =    0 % 6     = 0
+vs
+("v" - "v" - 1) % 6 + 1 = (5 - 5 - 1) % 6 = (-1) % 6 + 1 = 5 + 1 = 6
+</code></pre></div>
+
+<h3>Current distance vs encoding previous character</h3>
+<p>Since we're trying to sum up the entire distance, ovbiously we need to keep
+track of how far we've gone in total. But notice that when we move to a letter,
+by design that total will have the same value % 6 as that letter's encoding. So
+we can just use the current distance instead of rencoding the previous
+character. Putting it all together we get</p>
+<div class="codehilite"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">fileinput</span>
+
+<span class="n">dists</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"r"</span><span class="p">:</span><span class="mi">0</span><span class="p">,</span>
+    <span class="s2">"o"</span><span class="p">:</span><span class="mi">1</span><span class="p">,</span>
+    <span class="s2">"y"</span><span class="p">:</span><span class="mi">2</span><span class="p">,</span>
+    <span class="s2">"g"</span><span class="p">:</span><span class="mi">3</span><span class="p">,</span>
+    <span class="s2">"b"</span><span class="p">:</span><span class="mi">4</span><span class="p">,</span>
+    <span class="s2">"v"</span><span class="p">:</span><span class="mi">5</span><span class="p">,</span>
+<span class="p">}</span>
+
+<span class="n">line</span> <span class="o">=</span> <span class="n">fileinput</span><span class="o">.</span><span class="n">input</span><span class="p">()</span><span class="o">.</span><span class="n">readline</span><span class="p">()</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+
+<span class="n">current</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="k">for</span> <span class="n">ch</span> <span class="ow">in</span> <span class="n">line</span><span class="p">:</span>
+    <span class="n">d</span> <span class="o">=</span> <span class="n">dists</span><span class="p">[</span><span class="n">ch</span><span class="p">]</span>
+    <span class="n">current</span> <span class="o">+=</span> <span class="p">(</span><span class="n">d</span> <span class="o">-</span> <span class="n">current</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">%</span> <span class="mi">6</span> <span class="o">+</span> <span class="mi">1</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">current</span><span class="p">)</span>
+</code></pre></div>
+
+<p>Note we don't actually have to reduce <code>current % 6</code> in the interior as the
+other <code>% 6</code> takes care of it.</p>
+<h2>Part 2</h2>
+<p>Now we want to rearrange our input to give the longest distance we can travel.
+There are 2 things to notice here:
+1. Traveling from one character to that same character is 6 units and that is
+   as far as we can go
+2. Traveling between colors in the order "rvbgyo" means we are always traveling
+   the maximum distance when changing colors</p>
+<p>So the strategy is simple: put all characters of a type together then traverse
+those groups in the order "rvbgyo". In this case we use a <code>collections.Counter</code>
+to get the counts of each character then put them back together into a string
+with the right number of each character and run it back through our counting
+algorithm</p>
+<div class="codehilite"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">fileinput</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">Counter</span>
+
+<span class="n">dists</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"r"</span><span class="p">:</span><span class="mi">0</span><span class="p">,</span>
+    <span class="s2">"o"</span><span class="p">:</span><span class="mi">1</span><span class="p">,</span>
+    <span class="s2">"y"</span><span class="p">:</span><span class="mi">2</span><span class="p">,</span>
+    <span class="s2">"g"</span><span class="p">:</span><span class="mi">3</span><span class="p">,</span>
+    <span class="s2">"b"</span><span class="p">:</span><span class="mi">4</span><span class="p">,</span>
+    <span class="s2">"v"</span><span class="p">:</span><span class="mi">5</span><span class="p">,</span>
+<span class="p">}</span>
+
+<span class="n">current</span> <span class="o">=</span> <span class="mi">0</span>
+
+<span class="n">line</span> <span class="o">=</span> <span class="n">fileinput</span><span class="o">.</span><span class="n">input</span><span class="p">()</span><span class="o">.</span><span class="n">readline</span><span class="p">()</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+<span class="n">c</span> <span class="o">=</span> <span class="n">Counter</span><span class="p">(</span><span class="n">line</span><span class="p">)</span>
+<span class="n">line</span> <span class="o">=</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">ch</span> <span class="o">*</span> <span class="n">c</span><span class="p">[</span><span class="n">ch</span><span class="p">]</span> <span class="k">for</span> <span class="n">ch</span> <span class="ow">in</span> <span class="s2">"rvbgyo"</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="n">ch</span> <span class="ow">in</span> <span class="n">line</span><span class="p">:</span>
+    <span class="n">d</span> <span class="o">=</span> <span class="n">dists</span><span class="p">[</span><span class="n">ch</span><span class="p">]</span>
+    <span class="n">current</span> <span class="o">+=</span> <span class="p">(</span><span class="n">d</span> <span class="o">-</span> <span class="n">current</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">%</span> <span class="mi">6</span> <span class="o">+</span> <span class="mi">1</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">current</span><span class="p">)</span>
+</code></pre></div>
+
+<h3>Improvement</h3>
+<p>Our approach works pretty well but we do a lot of extra work by manually
+building such a big string. We can do this in a lot less memory by only
+recording the transition between colors and then do some math on the counts for
+how many repeated steps of 6 to take</p>
+<div class="codehilite"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">fileinput</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">Counter</span>
+
+<span class="n">dists</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"r"</span><span class="p">:</span><span class="mi">0</span><span class="p">,</span>
+    <span class="s2">"o"</span><span class="p">:</span><span class="mi">1</span><span class="p">,</span>
+    <span class="s2">"y"</span><span class="p">:</span><span class="mi">2</span><span class="p">,</span>
+    <span class="s2">"g"</span><span class="p">:</span><span class="mi">3</span><span class="p">,</span>
+    <span class="s2">"b"</span><span class="p">:</span><span class="mi">4</span><span class="p">,</span>
+    <span class="s2">"v"</span><span class="p">:</span><span class="mi">5</span><span class="p">,</span>
+<span class="p">}</span>
+
+<span class="n">current</span> <span class="o">=</span> <span class="mi">0</span>
+
+<span class="n">ipt</span> <span class="o">=</span> <span class="n">fileinput</span><span class="o">.</span><span class="n">input</span><span class="p">()</span><span class="o">.</span><span class="n">readline</span><span class="p">()</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+<span class="n">c</span> <span class="o">=</span> <span class="n">Counter</span><span class="p">(</span><span class="n">ipt</span><span class="p">)</span>
+<span class="n">line</span> <span class="o">=</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">ch</span> <span class="k">for</span> <span class="n">ch</span> <span class="ow">in</span> <span class="s2">"rvbgyo"</span> <span class="k">if</span> <span class="n">ch</span> <span class="ow">in</span> <span class="n">c</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="n">ch</span> <span class="ow">in</span> <span class="n">line</span><span class="p">:</span>
+    <span class="n">d</span> <span class="o">=</span> <span class="n">dists</span><span class="p">[</span><span class="n">ch</span><span class="p">]</span>
+    <span class="n">current</span> <span class="o">+=</span> <span class="p">(</span><span class="n">d</span> <span class="o">-</span> <span class="n">current</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">%</span> <span class="mi">6</span> <span class="o">+</span> <span class="mi">1</span>
+
+<span class="n">current</span> <span class="o">+=</span> <span class="mi">6</span> <span class="o">*</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">ipt</span><span class="p">)</span> <span class="o">-</span> <span class="nb">len</span><span class="p">(</span><span class="n">line</span><span class="p">))</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">current</span><span class="p">)</span>
+</code></pre></div>
+
+<h3>Shortcut</h3>
+<p>Our input it pretty long and definitely contains all the letters, and that
+means out "rvbgyo" string will always be "rvbgyo", which is 25 distance. So
+without even looking at the input we can say:</p>
+<div class="codehilite"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">fileinput</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="mi">6</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">fileinput</span><span class="o">.</span><span class="n">input</span><span class="p">()</span><span class="o">.</span><span class="n">readline</span><span class="p">()</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span> <span class="o">-</span> <span class="mi">5</span><span class="p">)</span>
+</code></pre></div>
+
+<p>Definitely not a general solution but almost definitely works for inputs
+generated for users.</p>
+<h3>Golf</h3>
+<p>As short as I could make it </p>
+<div class="codehilite"><pre><span></span><code><span class="nb">print</span><span class="p">(</span><span class="mi">6</span><span class="o">*</span><span class="nb">len</span><span class="p">(</span><span class="nb">open</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">read</span><span class="p">())</span><span class="o">-</span><span class="mi">11</span><span class="p">)</span>
+</code></pre></div>
+
+<p>I will not be explaining</p>
+<h2>Final Thoughs</h2>
+<p>I had a good time solving this problem. Part 1 had some fun modular math and
+part 2 had a very good code reduction. I'm going to give this a B+. Potential
+for an A- here but held back by the fact that you dod not have to actually look
+at the input to solve part 2.</p>
+<p>Part 2 also makes me wonder if there are any shortcuts possible in part 1, but
+off the top of my head I can't find any. </p></body>
+    </html>
