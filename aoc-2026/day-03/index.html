@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+    <html>
+    <head>
+      <link rel="stylesheet" href="https://jsdelivr.net">
+      <style>pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.codehilite .hll { background-color: #49483e }
+.codehilite { background: #272822; color: #F8F8F2 }
+.codehilite .c { color: #959077 } /* Comment */
+.codehilite .err { color: #ED007E; background-color: #1E0010 } /* Error */
+.codehilite .esc { color: #F8F8F2 } /* Escape */
+.codehilite .g { color: #F8F8F2 } /* Generic */
+.codehilite .k { color: #66D9EF } /* Keyword */
+.codehilite .l { color: #AE81FF } /* Literal */
+.codehilite .n { color: #F8F8F2 } /* Name */
+.codehilite .o { color: #FF4689 } /* Operator */
+.codehilite .x { color: #F8F8F2 } /* Other */
+.codehilite .p { color: #F8F8F2 } /* Punctuation */
+.codehilite .ch { color: #959077 } /* Comment.Hashbang */
+.codehilite .cm { color: #959077 } /* Comment.Multiline */
+.codehilite .cp { color: #959077 } /* Comment.Preproc */
+.codehilite .cpf { color: #959077 } /* Comment.PreprocFile */
+.codehilite .c1 { color: #959077 } /* Comment.Single */
+.codehilite .cs { color: #959077 } /* Comment.Special */
+.codehilite .gd { color: #FF4689 } /* Generic.Deleted */
+.codehilite .ge { color: #F8F8F2; font-style: italic } /* Generic.Emph */
+.codehilite .ges { color: #F8F8F2; font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.codehilite .gr { color: #FF4689 } /* Generic.Error */
+.codehilite .gh { color: #F8F8F2 } /* Generic.Heading */
+.codehilite .gi { color: #A6E22E } /* Generic.Inserted */
+.codehilite .go { color: #66D9EF } /* Generic.Output */
+.codehilite .gp { color: #FF4689; font-weight: bold } /* Generic.Prompt */
+.codehilite .gs { color: #F8F8F2; font-weight: bold } /* Generic.Strong */
+.codehilite .gu { color: #959077 } /* Generic.Subheading */
+.codehilite .gt { color: #66D9EF } /* Generic.Traceback */
+.codehilite .kc { color: #66D9EF } /* Keyword.Constant */
+.codehilite .kd { color: #66D9EF } /* Keyword.Declaration */
+.codehilite .kn { color: #FF4689 } /* Keyword.Namespace */
+.codehilite .kp { color: #66D9EF } /* Keyword.Pseudo */
+.codehilite .kr { color: #66D9EF } /* Keyword.Reserved */
+.codehilite .kt { color: #66D9EF } /* Keyword.Type */
+.codehilite .ld { color: #E6DB74 } /* Literal.Date */
+.codehilite .m { color: #AE81FF } /* Literal.Number */
+.codehilite .s { color: #E6DB74 } /* Literal.String */
+.codehilite .na { color: #A6E22E } /* Name.Attribute */
+.codehilite .nb { color: #A6E22E } /* Name.Builtin */
+.codehilite .nc { color: #A6E22E } /* Name.Class */
+.codehilite .no { color: #66D9EF } /* Name.Constant */
+.codehilite .nd { color: #A6E22E } /* Name.Decorator */
+.codehilite .ni { color: #F8F8F2 } /* Name.Entity */
+.codehilite .ne { color: #A6E22E } /* Name.Exception */
+.codehilite .nf { color: #A6E22E } /* Name.Function */
+.codehilite .nl { color: #F8F8F2 } /* Name.Label */
+.codehilite .nn { color: #F8F8F2 } /* Name.Namespace */
+.codehilite .nx { color: #A6E22E } /* Name.Other */
+.codehilite .py { color: #F8F8F2 } /* Name.Property */
+.codehilite .nt { color: #FF4689 } /* Name.Tag */
+.codehilite .nv { color: #F8F8F2 } /* Name.Variable */
+.codehilite .ow { color: #FF4689 } /* Operator.Word */
+.codehilite .pm { color: #F8F8F2 } /* Punctuation.Marker */
+.codehilite .w { color: #F8F8F2 } /* Text.Whitespace */
+.codehilite .mb { color: #AE81FF } /* Literal.Number.Bin */
+.codehilite .mf { color: #AE81FF } /* Literal.Number.Float */
+.codehilite .mh { color: #AE81FF } /* Literal.Number.Hex */
+.codehilite .mi { color: #AE81FF } /* Literal.Number.Integer */
+.codehilite .mo { color: #AE81FF } /* Literal.Number.Oct */
+.codehilite .sa { color: #E6DB74 } /* Literal.String.Affix */
+.codehilite .sb { color: #E6DB74 } /* Literal.String.Backtick */
+.codehilite .sc { color: #E6DB74 } /* Literal.String.Char */
+.codehilite .dl { color: #E6DB74 } /* Literal.String.Delimiter */
+.codehilite .sd { color: #E6DB74 } /* Literal.String.Doc */
+.codehilite .s2 { color: #E6DB74 } /* Literal.String.Double */
+.codehilite .se { color: #AE81FF } /* Literal.String.Escape */
+.codehilite .sh { color: #E6DB74 } /* Literal.String.Heredoc */
+.codehilite .si { color: #E6DB74 } /* Literal.String.Interpol */
+.codehilite .sx { color: #E6DB74 } /* Literal.String.Other */
+.codehilite .sr { color: #E6DB74 } /* Literal.String.Regex */
+.codehilite .s1 { color: #E6DB74 } /* Literal.String.Single */
+.codehilite .ss { color: #E6DB74 } /* Literal.String.Symbol */
+.codehilite .bp { color: #A6E22E } /* Name.Builtin.Pseudo */
+.codehilite .fm { color: #A6E22E } /* Name.Function.Magic */
+.codehilite .vc { color: #F8F8F2 } /* Name.Variable.Class */
+.codehilite .vg { color: #F8F8F2 } /* Name.Variable.Global */
+.codehilite .vi { color: #F8F8F2 } /* Name.Variable.Instance */
+.codehilite .vm { color: #F8F8F2 } /* Name.Variable.Magic */
+.codehilite .il { color: #AE81FF } /* Literal.Number.Integer.Long */</style>
+    </head>
+    <body><h1>Day 03</h1>
+<h2>Part 1</h2>
+<p>We are given a grid of dots (<code>.</code>) and hashes (<code>#</code>) and are looking to count how
+many grid aligned squares are in the grid.</p>
+<p>So this is a layered scan: For every line take every hash for those hashes take
+every hash to the right of it look down at the line that is below those hashes
+by the same as the distance between the hashes and if there are coresponding
+hashes at those positions on the grid then that's a square. This is kind of a
+tounge twister so let's do an example.</p>
+<p>Say line 12 looks like this</p>
+<div class="codehilite"><pre><span></span><code>..............#.................#......
+              ^                 ^
+              14                32
+</code></pre></div>
+
+<p>Notice we have hashes at indices 14 and 32. The distance between these hashes
+is <code>32 - 14 = 18</code>, so look down to line <code>12 + 18 = 30</code> and see if it has hashes
+at postitions 14 and 32. If so add one to the total number of squares seen</p>
+<p>This approach identifies potential top lines of the square and then looks down
+to se if the rest of the sqaure is there</p>
+<h3><code>enumerate()</code></h3>
+<p>This function give us the ability to get back the index and item from an
+iterable, not just the item. </p>
+<h3><code>Itertools.combination()</code></h3>
+<p>This gives us a way to look at ever pair of hashes we have without repeating a
+pair. Note that the first of the two values it returns is the item with the
+lower index in the list. This is used to prevent looking at repeats</p>
+<h3>Adding a boolean to an integer</h3>
+<p>If you add a boolean to an integer then its like adding a 0 if the boolean is
+false and a 1 if it is true. Very convienient for summing up totals of
+candidates that match conditions.</p>
+<h3>Putting it together</h3>
+<div class="codehilite"><pre><span></span><code><span class="ch">#!/usr/bin/env python3</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">fileinput</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">itertools</span><span class="w"> </span><span class="kn">import</span> <span class="n">combinations</span>
+
+<span class="n">board</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">fileinput</span><span class="o">.</span><span class="n">input</span><span class="p">()</span> <span class="k">if</span> <span class="n">a</span><span class="p">)</span>
+
+<span class="n">total</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">line</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">board</span><span class="p">):</span>
+    <span class="n">points</span> <span class="o">=</span> <span class="p">[</span><span class="n">j</span> <span class="k">for</span> <span class="n">j</span><span class="p">,</span> <span class="n">ch</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">line</span><span class="p">)</span> <span class="k">if</span> <span class="n">ch</span> <span class="o">==</span> <span class="s2">"#"</span><span class="p">]</span>
+    <span class="k">for</span> <span class="n">j</span><span class="p">,</span> <span class="n">jj</span> <span class="ow">in</span> <span class="n">combinations</span><span class="p">(</span><span class="n">points</span><span class="p">,</span> <span class="mi">2</span><span class="p">):</span>
+        <span class="n">dist</span> <span class="o">=</span> <span class="n">jj</span> <span class="o">-</span> <span class="n">j</span>
+        <span class="n">target_line</span> <span class="o">=</span> <span class="n">i</span> <span class="o">+</span> <span class="n">dist</span>
+        <span class="k">if</span> <span class="n">target_line</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">board</span><span class="p">):</span>
+            <span class="n">total</span> <span class="o">+=</span> <span class="n">board</span><span class="p">[</span><span class="n">target_line</span><span class="p">][</span><span class="n">j</span><span class="p">]</span> <span class="o">==</span> <span class="n">board</span><span class="p">[</span><span class="n">target_line</span><span class="p">][</span><span class="n">jj</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"#"</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">total</span><span class="p">)</span>
+</code></pre></div>
+
+<h2>Part 2</h2>
+<p>Now we have to find all the squares on the grid, not just the aligned one</p>
+<p>We have a similar approach to part 1, but now, instead of just looking at pairs
+of points that share a row, we look at all pairs of point.</p>
+<p>Note that out list of points spans the grid in row order from top to bottom,
+this means the first point that we get back from <code>combinations</code> is always the
+leftmost point in the top row of the square. To avoid processing duplicate
+square, we will reject any points that are not to the right of the first point.
+If we don't do this then we will count each square twice. This roughly
+corresponds to part 1 where we identifed the top line of the square but in this
+case we always find the line from the top left point of the square to the next
+point clockwise.</p>
+<p>Then we have to find out if the rest of the square is there.</p>
+<p>In this case we define a vector <code>&lt;di, dj&gt; = &lt;ii, jj&gt; - &lt;i, j&gt;</code> and then
+rotate is clockwise 90 degrees to <code>&lt;-dj, di&gt;</code> and add it to each of <code>&lt;i, j&gt;</code>
+and <code>&lt;ii, jj&gt;</code> to produce the other candidate points of the square and check
+whether or not they are marked with hashes in the grid. In this case we put all
+the points that are hashes in a set and use set membership to test because the
+corresponding nested if statements that are needed to bounds check if you
+director test the grid are gross.</p>
+<h3>Final Result</h3>
+<div class="codehilite"><pre><span></span><code><span class="ch">#!/usr/bin/env python3</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">fileinput</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">itertools</span><span class="w"> </span><span class="kn">import</span> <span class="n">combinations</span>
+
+
+<span class="n">board</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">fileinput</span><span class="o">.</span><span class="n">input</span><span class="p">()</span> <span class="k">if</span> <span class="n">a</span><span class="p">)</span>
+
+<span class="n">points</span> <span class="o">=</span> <span class="p">[(</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">line</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">board</span><span class="p">)</span> <span class="k">for</span> <span class="n">j</span><span class="p">,</span> <span class="n">ch</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">line</span><span class="p">)</span> <span class="k">if</span> <span class="n">ch</span> <span class="o">==</span> <span class="s2">"#"</span><span class="p">]</span>
+<span class="n">points_s</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">points</span><span class="p">)</span>
+
+<span class="n">total</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="k">for</span> <span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">),</span> <span class="p">(</span><span class="n">ii</span><span class="p">,</span> <span class="n">jj</span><span class="p">)</span> <span class="ow">in</span> <span class="n">combinations</span><span class="p">(</span><span class="n">points</span><span class="p">,</span> <span class="mi">2</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">jj</span> <span class="o">&gt;</span> <span class="n">j</span><span class="p">:</span>
+        <span class="k">continue</span>
+    <span class="n">di</span> <span class="o">=</span> <span class="n">ii</span> <span class="o">-</span> <span class="n">i</span>
+    <span class="n">dj</span> <span class="o">=</span> <span class="n">jj</span> <span class="o">-</span> <span class="n">j</span>
+
+    <span class="n">t1</span> <span class="o">=</span> <span class="p">(</span><span class="n">i</span> <span class="o">-</span> <span class="n">dj</span><span class="p">,</span> <span class="n">j</span> <span class="o">+</span> <span class="n">di</span><span class="p">)</span>
+    <span class="n">t2</span> <span class="o">=</span> <span class="p">(</span><span class="n">ii</span> <span class="o">-</span> <span class="n">dj</span><span class="p">,</span> <span class="n">jj</span> <span class="o">+</span> <span class="n">di</span><span class="p">)</span>
+    <span class="n">total</span> <span class="o">+=</span> <span class="n">t1</span> <span class="ow">in</span> <span class="n">points_s</span> <span class="ow">and</span> <span class="n">t2</span> <span class="ow">in</span> <span class="n">points_s</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">total</span><span class="p">)</span>
+</code></pre></div>
+
+<h2>Final Grade</h2>
+<p>This is a B- problem, only tricky hang up is using 2 points and looking for the
+other 2 points rather than iterating through combinations of all 4 points. I
+don't particularly like programming the rotating vectors because I always get
+signs messed up. However, saving grace is that this had the absolute classic
+AOC feeling of wondering what the second part of the problem could be and when
+opening it up feeling like it couldn't possibly have been anything else</p></body>
+    </html>
