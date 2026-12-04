@@ -197,5 +197,26 @@ going to be dynamic programming, "?" style pattern matching often is.</p>
 <p>Solve times:
 Part 1: 13:30
 Part 2: 2:42
-Total: 16:12</p></body>
+Total: 16:12</p>
+<h2>Note From later on</h2>
+<p>After watching some other solutions on this I came up with a much more straight forward solution</p>
+<div class="codehilite"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">solve</span><span class="p">(</span><span class="n">string</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">l</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">string</span><span class="p">)):</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">l</span><span class="p">):</span>
+            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">string</span><span class="p">[</span><span class="n">i</span><span class="p">::</span><span class="n">l</span><span class="p">])</span> <span class="o">-</span> <span class="p">{</span><span class="s2">"?"</span><span class="p">})</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+                <span class="k">break</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">l</span>
+    <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="n">string</span><span class="p">)</span>
+</code></pre></div>
+
+<p>This one looks at every <code>l</code>th character for increasing values of <code>l</code> and sees
+if they are all the same or a "?". By converting the string slices into a set
+and removing "?" we can easily test if that a single character by looking at
+the length of the set. </p>
+<p>I like this solution because it uses the third parameter of string slices and
+set differences, both of which are not super utilized in programming in
+general. This also just feels a lot cleaner than substituting the "?" in the
+pattern in the above solution, pulling together characters that need to be the
+same, rather than creating an updating a pattern to solve apply against chunks.</p></body>
     </html>
